@@ -417,27 +417,15 @@
     const BASE = "https://abacus.jasoncameron.dev";
     const NAMESPACE = "luces-y-sombras";
     const KEY = "visitas";
-    const STORAGE_KEY = "luces-visitas-registradas";
     const LOCAL_COUNT_KEY = "luces-visitas-contador-local";
     const LAST_VALUE_KEY = "luces-visitas-ultimo-valor";
     /* Último valor real conocido antes de migrar de proveedor. */
     const MINIMUM_COUNT = 7;
 
-    const noTracking =
-      navigator.doNotTrack === "1" ||
-      window.doNotTrack === "1" ||
-      navigator.globalPrivacyControl === true;
-
-    let alreadyCounted = false;
-    try {
-      alreadyCounted = window.localStorage.getItem(STORAGE_KEY) === "1";
-    } catch (_) {
-      /* Almacenamiento bloqueado: se cuenta la visita igualmente. */
-    }
-
     function rememberValue(value) {
       try {
         window.localStorage.setItem(LAST_VALUE_KEY, String(value));
+        window.localStorage.setItem(LOCAL_COUNT_KEY, String(value));
       } catch (_) {
         /* Nada que hacer si el navegador bloquea localStorage. */
       }
@@ -462,14 +450,6 @@
       }
     }
 
-    function markAsCounted() {
-      try {
-        window.localStorage.setItem(STORAGE_KEY, "1");
-      } catch (_) {
-        /* Nada que hacer si el navegador bloquea localStorage. */
-      }
-    }
-
     /* Si el servicio no responde, muestra el último valor conocido. */
     function showLocalCount(increment) {
       let value = MINIMUM_COUNT;
@@ -483,30 +463,24 @@
       }
       if (increment) value += 1;
       if (value < MINIMUM_COUNT) value = MINIMUM_COUNT;
-      try {
-        window.localStorage.setItem(LOCAL_COUNT_KEY, String(value));
-      } catch (_) {
-        /* Nada que hacer si el navegador bloquea localStorage. */
+      if (increment) {
+        try {
+          window.localStorage.setItem(LOCAL_COUNT_KEY, String(value));
+        } catch (_) {
+          /* Nada que hacer si el navegador bloquea localStorage. */
+        }
       }
       output.textContent = new Intl.NumberFormat("es-ES").format(value);
     }
 
     /* Número visible desde el primer momento, sin esperar a la API. */
-    const shouldCount = !alreadyCounted && !noTracking;
-    showLocalCount(shouldCount);
+    showLocalCount(false);
 
-    if (!shouldCount) {
-      readCount("get").catch(() => {});
-      return;
-    }
-
-    readCount("hit")
-      .then(markAsCounted)
-      .catch(() =>
-        readCount("get")
-          .then(() => markAsCounted())
-          .catch(() => markAsCounted())
-      );
+    /* Cada entrada cuenta una visita: sin marcas que la limiten a la primera
+       ni preferencias de "No rastrear" que la bloqueen. */
+    readCount("hit").catch(() =>
+      readCount("get").catch(() => showLocalCount(true))
+    );
   }
 
   setupVisitCounter();
