@@ -370,6 +370,15 @@ body.nav-open .site-header {
   gap: 0.7rem;
   flex: none;
 }
+.brand--button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
 .brand__logo {
   display: block;
   width: 40px;
@@ -1881,6 +1890,28 @@ body.nav-open .nav-toggle__bars span:last-child {
 @keyframes modalIn {
   from { opacity: 0; transform: translateY(18px) scale(0.98); }
   to { opacity: 1; transform: none; }
+}
+
+/* ---------- Modal del logo ---------- */
+.logo-modal {
+  width: min(920px, 92vw);
+}
+.logo-modal__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.logo-modal__inner .eyebrow {
+  margin-right: 0;
+}
+.logo-modal__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1.2rem;
+  border-radius: 3px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 
 /* ---------- Footer ---------- */

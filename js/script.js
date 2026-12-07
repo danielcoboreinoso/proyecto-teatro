@@ -730,6 +730,28 @@
     }
   });
 
+  /* ---------- Modal del logo ---------- */
+  const logoModal = $("#logo-modal");
+  const logoTrigger = $("[data-open-logo]");
+
+  logoTrigger?.addEventListener("click", () => {
+    if (!logoModal) return;
+    logoModal.showModal();
+    document.documentElement.classList.add("is-locked");
+  });
+
+  logoModal
+    ?.querySelectorAll("[data-close-logo]")
+    .forEach((button) => button.addEventListener("click", () => logoModal.close()));
+
+  logoModal?.addEventListener("click", (event) => {
+    if (event.target === logoModal) logoModal.close();
+  });
+
+  logoModal?.addEventListener("close", () => {
+    document.documentElement.classList.remove("is-locked");
+  });
+
   /* Marca de inicialización correcta (fallback de revelado en el HTML) */
   window.__lucesReady = true;
 })();

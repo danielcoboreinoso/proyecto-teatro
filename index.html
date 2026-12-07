@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/styles.css?v=10">
+  <link rel="stylesheet" href="css/styles.css?v=11">
   <script>
     document.documentElement.classList.add("js");
     window.setTimeout(function () {
@@ -28,7 +28,7 @@
       }
     }, 2500);
   </script>
-  <script src="js/script.js?v=6" defer></script>
+  <script src="js/script.js?v=7" defer></script>
 </head>
 <body>
 
@@ -52,11 +52,12 @@
   <!-- ============ HEADER ============ -->
   <header class="site-header" id="site-header">
     <div class="container header__inner">
-      <a class="brand" href="#inicio" aria-label="Luces y Sombras, ir al inicio">
+      <button class="brand brand--button" type="button" data-open-logo
+              aria-label="Ver el logo de Luces y Sombras en grande" aria-haspopup="dialog">
         <img class="brand__logo" src="img/LogoLYS-emblem.jpg" alt="" width="240" height="238"
              decoding="async">
         <span class="brand__text">Luces <em>y</em> Sombras</span>
-      </a>
+      </button>
 
       <nav class="nav" id="nav" aria-label="Navegación principal">
         <ul class="nav__list">
@@ -554,6 +555,20 @@
           </p>
           <button class="btn btn--gold btn--full" type="button" data-reset-form>Cerrar</button>
         </div>
+      </div>
+    </dialog>
+
+    <!-- ============ MODAL LOGO ============ -->
+    <dialog class="modal logo-modal" id="logo-modal" aria-labelledby="logo-modal-title">
+      <div class="modal__inner logo-modal__inner">
+        <button class="modal__close" type="button" data-close-logo aria-label="Cerrar">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+
+        <p class="eyebrow">Nuestro logo</p>
+        <h2 class="modal__title" id="logo-modal-title">Luces <em>y</em> Sombras</h2>
+        <img class="logo-modal__img" src="img/LogoLYS.jpg" alt="Logo de la compañía Luces y Sombras"
+             width="1024" height="559" loading="lazy" decoding="async">
       </div>
     </dialog>
   </main>
